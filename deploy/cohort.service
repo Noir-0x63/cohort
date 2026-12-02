@@ -1,0 +1,23 @@
+[Unit]
+Description=Cohort — collaborative study platform
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cohort
+Group=cohort
+WorkingDirectory=/opt/cohort
+EnvironmentFile=/etc/cohort.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cohort
+
+[Install]
+WantedBy=multi-user.target
